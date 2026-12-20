@@ -1,0 +1,187 @@
+/* mmimenu (RM4262) — volets du menu du haut et menu de gauche escamotable, thème eldy.
+ * Les couleurs reprennent les variables du thème (--colorbackvmenu1, --colortextbackvmenu…). */
+
+/* ------------------------------------------------------------------ volets du menu du haut */
+
+li.mmimenu-has.mmimenu-open {
+	background: rgba(0, 0, 0, 0.12);
+}
+
+.mmimenu-drop {
+	position: fixed;
+	z-index: 1010;
+	min-width: 220px;
+	max-width: 360px;
+	overflow-y: auto;
+	padding: 4px 0;
+	background: var(--colorbackvmenu1, #fff);
+	color: var(--colortextbackvmenu, #333);
+	border: 1px solid rgba(0, 0, 0, 0.12);
+	border-radius: 0 0 6px 6px;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+	font-size: 0.95em;
+	animation: mmimenu-in 0.09s ease-out;
+}
+.mmimenu-drop:not(.mmimenu-depth-0) {
+	border-radius: 6px;
+}
+@keyframes mmimenu-in {
+	from { opacity: 0; transform: translateY(-3px); }
+	to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.mmimenu-drop { animation: none; }
+	body.mmimenu-left-overlay .side-nav { transition: none !important; }
+}
+
+.mmimenu-item {
+	position: relative;
+}
+.mmimenu-link {
+	display: flex;
+	align-items: center;
+	gap: 2px;
+	padding: 6px 28px 6px 14px;
+	color: inherit !important;
+	text-decoration: none !important;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	cursor: pointer;
+	outline: none;
+}
+span.mmimenu-link {
+	cursor: default;
+}
+.mmimenu-parent > .mmimenu-link {
+	cursor: pointer;
+}
+.mmimenu-item.mmimenu-active > .mmimenu-link,
+.mmimenu-link:hover,
+.mmimenu-link:focus-visible {
+	background: var(--colorbacklinepairhover, rgba(0, 0, 0, 0.06));
+}
+.mmimenu-link:focus-visible {
+	box-shadow: inset 2px 0 0 var(--colorbackhmenu1, #263c5c);
+}
+.mmimenu-disabled > .mmimenu-link {
+	opacity: 0.45;
+	cursor: not-allowed;
+}
+.mmimenu-depth-0 > .mmimenu-item > .mmimenu-link {
+	font-weight: 600;
+}
+.mmimenu-arrow {
+	position: absolute;
+	right: 10px;
+	font-size: 0.7em;
+	opacity: 0.55;
+}
+.mmimenu-link .pictofixedwidth {
+	opacity: 0.75;
+}
+
+/* ------------------------------------------------------------------ menu de gauche en surimpression */
+
+body.mmimenu-left-overlay .side-nav {
+	position: fixed !important;
+	display: block !important;
+	top: var(--mmimenu-top, 52px);
+	left: 0;
+	bottom: 0;
+	z-index: 1004;
+	overflow-y: auto;
+	overflow-x: hidden;
+	transform: translateX(-102%);
+	visibility: hidden;
+	box-shadow: none;
+	transition: transform 0.16s ease, visibility 0s linear 0.16s;
+}
+body.mmimenu-left-overlay.mmimenu-left-open .side-nav {
+	transform: none;
+	visibility: visible;
+	box-shadow: 6px 0 22px rgba(0, 0, 0, 0.2);
+	transition: transform 0.16s ease;
+}
+body.mmimenu-left-overlay #id-left {
+	display: block;
+}
+body.mmimenu-left-overlay #id-right,
+body.mmimenu-left-overlay.classforhorizontalscrolloftabs #id-right {
+	width: 100% !important;
+}
+
+/* Outils en tête du menu (épingler, fermer) */
+.mmimenu-left-tools {
+	display: flex;
+	justify-content: flex-end;
+	gap: 4px;
+	margin: -12px 4px 6px 0;
+}
+body.mmimenu-left-pinned .mmimenu-left-tools .mmimenu-close {
+	display: none;
+}
+body:not(.mmimenu-left-overlay):not(.mmimenu-left-pinned) .mmimenu-left-tools {
+	display: none;
+}
+.mmimenu-tool {
+	border: 0;
+	background: transparent;
+	color: var(--colortextbackvmenu, #555);
+	opacity: 0.55;
+	padding: 4px 6px;
+	cursor: pointer;
+	border-radius: 4px;
+}
+.mmimenu-tool:hover,
+.mmimenu-tool:focus-visible {
+	opacity: 1;
+	background: rgba(0, 0, 0, 0.06);
+}
+.mmimenu-pin[aria-pressed="true"] {
+	opacity: 0.9;
+	transform: rotate(-35deg);
+}
+
+/* Poignée et bord de rappel (seulement en surimpression) */
+.mmimenu-handle,
+.mmimenu-edge {
+	display: none;
+}
+body.mmimenu-left-overlay .mmimenu-handle {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	position: fixed;
+	left: 0;
+	top: calc(var(--mmimenu-top, 52px) + 14px);
+	z-index: 1003;
+	width: 18px;
+	height: 54px;
+	padding: 0;
+	border: 0;
+	border-radius: 0 7px 7px 0;
+	background: var(--colorbackhmenu1, #263c5c);
+	color: var(--colortexthmenu, #fff);
+	opacity: 0.7;
+	cursor: pointer;
+	transition: width 0.12s ease, opacity 0.12s ease;
+}
+body.mmimenu-left-overlay .mmimenu-handle:hover,
+body.mmimenu-left-overlay .mmimenu-handle:focus-visible {
+	width: 24px;
+	opacity: 1;
+}
+body.mmimenu-left-overlay .mmimenu-edge {
+	display: block;
+	position: fixed;
+	left: 0;
+	top: var(--mmimenu-top, 52px);
+	bottom: 0;
+	width: 6px;
+	z-index: 1002;
+}
+
+@media print {
+	.mmimenu-handle, .mmimenu-edge, .mmimenu-drop, .mmimenu-left-tools { display: none !important; }
+}
