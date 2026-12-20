@@ -1,0 +1,57 @@
+# MMIMenu (RM4262)
+ModuleMMIMenuName = MMI Menu
+MMIMenuDescription = Multi-level submenus in the top menu and auto-hiding left menu (eldy menu)
+MMIMenuDescriptionLong = Adds multi-level submenu panels (on hover or on click) to the eldy menu and turns the left menu into an auto-hiding overlay. Each user can adjust their preferences in the "Menu" tab of their user card.
+MMIMenuSetup = MMI Menu setup
+MMIMenuHideLeftMenuSet = The MAIN_HIDE_LEFT_MENU setting is on: Dolibarr no longer renders the left menu, so it cannot be an auto-hiding overlay. Remove this constant (Setup > Other) to use the left menu overlay.
+MMIMenuNotEldy = The active menu manager is "%s": MMI Menu only applies to the eldy menu (disable DropDownMenu and the MAIN_MENU_*_FORCED constants).
+
+MMIMenuTabTop = Top menu
+MMIMenuTabLeft = Left menu
+MMIMenuTabGeneral = General
+
+MMIMENU_TOP_SEP = Top menu submenus
+MMIMENU_TOP_MODE = Submenu display
+MMIMENU_TOP_MODETooltip = On hover: the panel opens when the mouse is over the entry and closes after the hide delay. On click: a click opens the panel, Escape or a click elsewhere closes it.
+MMIMenuTopModeHover = On hover (with hide delay)
+MMIMenuTopModeClick = On click (Escape or click elsewhere to close)
+MMIMenuTopModeOff = Disabled (native menu)
+MMIMENU_TOP_OPEN_DELAY = Open delay on hover (ms)
+MMIMENU_TOP_CLOSE_DELAY = Hide delay (ms)
+MMIMENU_TOP_AIM = Diagonal tolerance towards a submenu
+MMIMENU_TOP_AIMTooltip = The open submenu stays displayed while the mouse moves diagonally towards it over other entries.
+
+MMIMENU_LEFT_SEP = Left (contextual) menu
+MMIMENU_LEFT_MODE = Left menu layout
+MMIMenuLeftModeOverlay = Overlay, hidden automatically
+MMIMenuLeftModeNative = Native (always displayed on the left)
+MMIMENU_LEFT_RECALL = Ways to bring the menu back
+MMIMENU_LEFT_RECALLTooltip = Several choices allowed.
+MMIMenuRecallHandleClick = Handle, on click
+MMIMenuRecallHandleHover = Handle, on hover
+MMIMenuRecallEdgeHover = Left screen edge, on hover
+MMIMenuRecallShortcut = Keyboard shortcut
+MMIMENU_LEFT_OPEN_DELAY = Open delay on hover (ms)
+MMIMENU_LEFT_CLOSE_DELAY = Hide delay (ms)
+MMIMENU_LEFT_CLOSE_DELAYTooltip = After the mouse leaves, for a menu opened on hover. Opened by click or keyboard, it closes with Escape, a click elsewhere or the close button.
+MMIMENU_LEFT_SHORTCUT = Keyboard shortcut
+MMIMENU_LEFT_SHORTCUTTooltip = Examples: Alt+M, Ctrl+Shift+L.
+MMIMENU_LEFT_PIN = Allow pinning the menu
+MMIMENU_LEFT_PINTooltip = Pinned, the menu takes back its native place on the left; the choice is saved per user.
+
+MMIMENU_GENERAL_SEP = General
+MMIMENU_USER_PREFS = Per-user preferences ("Menu" tab of the user card)
+MMIMENU_CACHE_TTL = Browser cache duration of submenus (seconds)
+MMIMENU_CACHE_TTLTooltip = The cache is renewed anyway when rights, modules or menus change.
+MMIMENU_MIN_WIDTH = Minimum screen width (px)
+MMIMENU_MIN_WIDTHTooltip = Below it, only Dolibarr's native small-screen menu is used.
+
+MMIMenuUserTab = Menu
+MMIMenuUserTabHelp = These preferences replace, for this user, the default values of the module setup. Keep "default value" to follow the setup.
+MMIMenuGlobalValue = Default value
+MMIMenuUserValue = User preference
+MMIMenuUseGlobal = Default value
+MMIMenuCustom = Custom
+MMIMenuLeftHandle = Menu
+MMIMenuPin = Pin the menu
+MMIMenuUnpin = Unpin the menu (auto-hide)

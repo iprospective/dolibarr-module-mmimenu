@@ -1,0 +1,57 @@
+# MMIMenu (RM4262)
+ModuleMMIMenuName = MMI Menu
+MMIMenuDescription = Sous-menus multi-niveaux dans le menu du haut et menu de gauche escamotable (menu eldy)
+MMIMenuDescriptionLong = Ajoute au menu eldy des volets de sous-menus multi-niveaux (au survol ou au clic) et pose le menu de gauche en surimpression, masqué automatiquement. Chaque utilisateur peut ajuster ses préférences dans l'onglet « Menu » de sa fiche.
+MMIMenuSetup = Configuration de MMI Menu
+MMIMenuHideLeftMenuSet = Le réglage MAIN_HIDE_LEFT_MENU est actif : Dolibarr ne génère plus le menu de gauche, il ne peut donc pas être escamotable. Supprimer cette constante (Configuration > Divers) pour profiter du menu de gauche en surimpression.
+MMIMenuNotEldy = Le gestionnaire de menus actif est « %s » : MMI Menu ne s'applique qu'au menu eldy (désactiver DropDownMenu et les constantes MAIN_MENU_*_FORCED).
+
+MMIMenuTabTop = Menu du haut
+MMIMenuTabLeft = Menu de gauche
+MMIMenuTabGeneral = Général
+
+MMIMENU_TOP_SEP = Sous-menus du menu du haut
+MMIMENU_TOP_MODE = Affichage des sous-menus
+MMIMENU_TOP_MODETooltip = Au survol : le volet s'ouvre quand la souris passe sur l'entrée et se ferme après le délai de disparition. Au clic : un clic ouvre le volet, Échap ou un clic ailleurs le ferme.
+MMIMenuTopModeHover = Au survol (avec délai de disparition)
+MMIMenuTopModeClick = Au clic (Échap ou clic ailleurs pour fermer)
+MMIMenuTopModeOff = Désactivé (menu natif)
+MMIMENU_TOP_OPEN_DELAY = Délai d'ouverture au survol (ms)
+MMIMENU_TOP_CLOSE_DELAY = Délai de disparition (ms)
+MMIMENU_TOP_AIM = Tolérance en diagonale vers un sous-menu
+MMIMENU_TOP_AIMTooltip = Le sous-menu ouvert reste affiché quand la souris le rejoint en biais en survolant d'autres entrées.
+
+MMIMENU_LEFT_SEP = Menu de gauche (contextuel)
+MMIMENU_LEFT_MODE = Présentation du menu de gauche
+MMIMenuLeftModeOverlay = En surimpression, masqué automatiquement
+MMIMenuLeftModeNative = Natif (toujours affiché à gauche)
+MMIMENU_LEFT_RECALL = Façons de faire réapparaître le menu
+MMIMENU_LEFT_RECALLTooltip = Plusieurs choix possibles.
+MMIMenuRecallHandleClick = Poignée, au clic
+MMIMenuRecallHandleHover = Poignée, au survol
+MMIMenuRecallEdgeHover = Bord gauche de l'écran, au survol
+MMIMenuRecallShortcut = Raccourci clavier
+MMIMENU_LEFT_OPEN_DELAY = Délai d'ouverture au survol (ms)
+MMIMENU_LEFT_CLOSE_DELAY = Délai de disparition (ms)
+MMIMENU_LEFT_CLOSE_DELAYTooltip = Après la sortie de la souris, pour un menu ouvert au survol. Ouvert au clic ou au clavier, il se ferme par Échap, un clic ailleurs ou le bouton de fermeture.
+MMIMENU_LEFT_SHORTCUT = Raccourci clavier
+MMIMENU_LEFT_SHORTCUTTooltip = Exemples : Alt+M, Ctrl+Shift+L.
+MMIMENU_LEFT_PIN = Permettre d'épingler le menu
+MMIMENU_LEFT_PINTooltip = Épinglé, le menu reprend sa place native à gauche ; le choix est mémorisé pour chaque utilisateur.
+
+MMIMENU_GENERAL_SEP = Général
+MMIMENU_USER_PREFS = Préférences par utilisateur (onglet « Menu » de la fiche utilisateur)
+MMIMENU_CACHE_TTL = Durée du cache des sous-menus dans le navigateur (secondes)
+MMIMENU_CACHE_TTLTooltip = Le cache est de toute façon renouvelé quand les droits, les modules ou les menus changent.
+MMIMENU_MIN_WIDTH = Largeur d'écran minimale (px)
+MMIMENU_MIN_WIDTHTooltip = En dessous, le menu natif de Dolibarr pour petits écrans reste seul.
+
+MMIMenuUserTab = Menu
+MMIMenuUserTabHelp = Ces préférences remplacent, pour cet utilisateur, les valeurs par défaut de la configuration du module. Laisser « valeur par défaut » pour suivre la configuration.
+MMIMenuGlobalValue = Valeur par défaut
+MMIMenuUserValue = Préférence de l'utilisateur
+MMIMenuUseGlobal = Valeur par défaut
+MMIMenuCustom = Personnalisé
+MMIMenuLeftHandle = Menu
+MMIMenuPin = Épingler le menu
+MMIMenuUnpin = Détacher le menu (masquage automatique)
