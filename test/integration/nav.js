@@ -22,7 +22,26 @@ const ok = (l, c) => { res.push((c ? 'OK  ' : 'KO  ') + l); };
   ok('conf injectée', await page.evaluate(() => !!window.mmimenuConf));
   ok('menu de gauche en surimpression', await page.evaluate(() => document.body.classList.contains('mmimenu-left-overlay')));
   const navX = async () => page.evaluate(() => document.querySelector('.side-nav').getBoundingClientRect().right);
-  ok('menu de gauche masqué au chargement', (await navX()) <= 1);
+  ok('aperçu : menu affiché à l\'arrivée', (await navX()) > 100);
+  await page.mouse.move(1200, 600);
+  await page.waitForTimeout(1500);
+  ok('aperçu : replié après le délai (1 s)', (await navX()) <= 1);
+  // pleine largeur (RM4262 retour 1)
+  for (const u of ['/societe/index.php?mainmenu=companies', '/societe/list.php?mainmenu=companies', '/comm/propal/list.php?mainmenu=commercial']) {
+    await page.goto(base + u);
+    const w = await page.evaluate(() => ({ vw: document.documentElement.clientWidth, c: Math.round(document.getElementById('id-container').getBoundingClientRect().width), sw: document.documentElement.scrollWidth }));
+    ok('pleine largeur, sans débordement de page : ' + u + ' (' + w.c + '/' + w.vw + ', défilement ' + w.sw + ')', Math.abs(w.c - w.vw) <= 2 && w.sw <= w.vw + 2);
+  }
+  // aperçu : la souris sur le menu le garde ouvert
+  await page.goto(base + '/societe/index.php?mainmenu=companies&leftmenu=');
+  await page.mouse.move(60, 300);
+  await page.waitForTimeout(1600);
+  ok('aperçu : souris sur le menu, il reste affiché', (await navX()) > 100);
+  await page.mouse.move(1200, 600);
+  await page.waitForTimeout(900);
+  ok('aperçu : la souris sort, il se replie', (await navX()) <= 1);
+  await page.goto(base + '/societe/index.php?mainmenu=companies&leftmenu=');
+  await page.waitForTimeout(1500);
   ok('poignée présente', await page.$('.mmimenu-handle') !== null);
   await page.waitForTimeout(800);
   // survol du menu du haut
@@ -77,6 +96,22 @@ const ok = (l, c) => { res.push((c ? 'OK  ' : 'KO  ') + l); };
   await page.click('.mmimenu-pin'); await page.waitForTimeout(600);
   await page.reload();
   ok('détaché après rechargement', await page.evaluate(() => document.body.classList.contains('mmimenu-left-overlay')));
+  // lien d'un autre menu principal : le menu de gauche et l'onglet du haut suivent (retour RM4262)
+  await page.goto(base + '/societe/index.php?mainmenu=companies&leftmenu=');
+  await page.waitForTimeout(1500);
+  const lp = await (await page.$('li#mainmenutd_products')).boundingBox();
+  await page.mouse.move(lp.x + lp.width / 2, lp.y + lp.height / 2);
+  await page.waitForTimeout(400);
+  const sec = await page.$('.mmimenu-depth-0 > .mmimenu-item.mmimenu-parent');
+  if (sec) { const sb = await sec.boundingBox(); await page.mouse.move(sb.x + 20, sb.y + sb.height / 2, { steps: 3 }); await page.waitForTimeout(250); }
+  const prodLink = await page.$('.mmimenu-drop a.mmimenu-link[href*="product/list.php"]');
+  ok('volet Produits : lien vers la liste des produits', !!prodLink);
+  if (prodLink) {
+    ok('lien porteur du menu principal', (await prodLink.getAttribute('href')).includes('mainmenu=products'));
+    await Promise.all([page.waitForNavigation(), prodLink.click()]);
+    ok('arrivée : onglet Produits surligné', await page.$eval('li#mainmenutd_products', li => li.className.includes('tmenusel')));
+    ok('arrivée : menu de gauche des produits', await page.evaluate(() => /product\/(list|card)\.php/.test(document.getElementById('id-left').innerHTML)));
+  }
   // préférence utilisateur : clic
   await page.goto(base + '/custom/mmimenu/user.php?id=' + info.uid);
   await page.screenshot({ path: out + '/4-prefs.png', fullPage: true });

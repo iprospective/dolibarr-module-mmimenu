@@ -1,5 +1,14 @@
 # Changelog MMI Menu
 
+## 0.2.0 (RM4262, retours de recette)
+
+- Pages en pleine largeur quand le menu de gauche est en surimpression (le conteneur natif se calait
+  sur son contenu : page étroite, ou plus large que l'écran sur les longues listes).
+- Liens des volets porteurs du menu principal : ouvrir une page d'un autre menu (ex. liste des produits
+  depuis le volet Produits) affiche son menu de gauche et surligne son onglet.
+- Aperçu à l'arrivée sur une page (option active par défaut) : le menu de gauche reste affiché 1 s, puis
+  se replie si la souris n'est pas dessus.
+
 ## 0.1.0 (RM4262)
 
 - Volets multi-niveaux du menu du haut (survol ou clic), arbre eldy en cache navigateur.

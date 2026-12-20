@@ -90,6 +90,8 @@ class ActionsMMIMenu
 				'shortcut' => (string) $c['MMIMENU_LEFT_SHORTCUT'],
 				'pin' => (int) $c['MMIMENU_LEFT_PIN'],
 				'pinned' => (int) $c['MMIMENU_LEFT_PINNED'],
+				'peek' => (int) $c['MMIMENU_LEFT_PEEK'],
+				'peekDelay' => (int) $c['MMIMENU_LEFT_PEEK_DELAY'],
 			),
 			'i18n' => array(
 				'dashboard' => $langs->trans('Dashboard'),
@@ -101,8 +103,13 @@ class ActionsMMIMenu
 		);
 		$early = '';
 		if ($js['left']['mode'] === 'overlay') {
-			$cls = ($js['left']['pin'] && $js['left']['pinned']) ? 'mmimenu-left-pinned' : 'mmimenu-left-overlay';
-			$early = 'if (window.innerWidth >= '.((int) $js['minWidth']).') { document.body.classList.add('.json_encode($cls).'); }';
+			$pinned = $js['left']['pin'] && $js['left']['pinned'];
+			$cls = $pinned ? array('mmimenu-left-pinned') : array('mmimenu-left-overlay');
+			if (!$pinned && $js['left']['peek'] && $js['left']['peekDelay'] > 0) {
+				// Aperçu : affiché dès l'arrivée, replié par le script après le délai
+				array_push($cls, 'mmimenu-left-open', 'mmimenu-left-peek');
+			}
+			$early = 'if (window.innerWidth >= '.((int) $js['minWidth']).') { document.body.classList.add('.implode(', ', array_map('json_encode', $cls)).'); }';
 		}
 		$this->resprints = '<script>window.mmimenuConf = '.json_encode($js, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP).'; '.$early.'</script>';
 		return 0;
