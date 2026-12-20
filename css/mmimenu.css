@@ -106,9 +106,22 @@ body.mmimenu-left-overlay.mmimenu-left-open .side-nav {
 body.mmimenu-left-overlay #id-left {
 	display: block;
 }
+/* Pleine largeur : sans la cellule du menu, le tableau natif (#id-container en display:table) se
+   calait sur son contenu — page étroite, ou plus large que l'écran sur une longue liste. */
+body.mmimenu-left-overlay #id-container {
+	display: block !important;
+	width: 100% !important;
+}
 body.mmimenu-left-overlay #id-right,
 body.mmimenu-left-overlay.classforhorizontalscrolloftabs #id-right {
+	display: block !important;
 	width: 100% !important;
+	box-sizing: border-box;
+	overflow-x: auto;
+}
+/* Aperçu à l'arrivée sur la page : affiché d'emblée, sans glissement */
+body.mmimenu-left-overlay.mmimenu-left-peek .side-nav {
+	transition: none;
 }
 
 /* Outils en tête du menu (épingler, fermer) */

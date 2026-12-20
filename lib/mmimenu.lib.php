@@ -186,6 +186,34 @@ function mmimenu_nest($visible, &$i, $level)
 }
 
 /**
+ * Ajoute mainmenu=<menu du haut> à une URL interne qui n'en porte pas. Les liens du menu de gauche eldy
+ * l'omettent dès qu'ils ont un leftmenu (on y est déjà dans le bon menu) ; ouverts depuis un volet d'un
+ * autre menu, Dolibarr garderait le menu principal précédent (menu de gauche et onglet du haut faux).
+ *
+ * @param  string $url      URL relative à la racine Dolibarr (avant dol_buildpath)
+ * @param  string $mainmenu Code du menu du haut
+ * @return string
+ */
+function mmimenu_with_mainmenu($url, $mainmenu)
+{
+	$url = (string) $url;
+	if ($url === '' || $mainmenu === '' || preg_match('/^(https?:)?\/\//i', $url) || preg_match('/^(javascript|mailto|tel):/i', $url)) {
+		return $url;
+	}
+	$hash = '';
+	if (($p = strpos($url, '#')) !== false) {
+		$hash = substr($url, $p);
+		$url = substr($url, 0, $p);
+	}
+	$parts = explode('?', $url, 2);
+	$query = isset($parts[1]) ? $parts[1] : '';
+	if (preg_match('/(^|&)mainmenu=/i', $query)) {
+		return $url.$hash;
+	}
+	return $parts[0].'?'.($query !== '' ? $query.'&' : '').'mainmenu='.rawurlencode($mainmenu).$hash;
+}
+
+/**
  * Réglages effectifs de l'utilisateur courant.
  *
  * @param  User $user Utilisateur
@@ -300,7 +328,7 @@ function mmimenu_tree($db, $user)
 			if (in_array($canon, array('/admin/index.php', '/admin/tools/index.php', '/core/tools.php'))) {
 				$url = '';		// titres de section natifs sans lien (comme le rendu mobile)
 			} elseif ($url !== '' && !preg_match('/^(https?:)?\/\//i', $url)) {
-				$url = dol_buildpath($url, 1);
+				$url = dol_buildpath(mmimenu_with_mainmenu($url, $val['mainmenu']), 1);
 			}
 			$e['url'] = $url;
 			$liste[] = $e;
@@ -308,7 +336,7 @@ function mmimenu_tree($db, $user)
 
 		$topurl = html_entity_decode(make_substitutions((string) $val['url'], $substit), ENT_QUOTES | ENT_HTML5, 'UTF-8');
 		if (!preg_match('/^(https?:)?\/\//i', $topurl)) {
-			$topurl = dol_buildpath($topurl, 1);
+			$topurl = dol_buildpath(mmimenu_with_mainmenu($topurl, $val['mainmenu']), 1);
 		}
 		$idsel = !empty($val['idsel']) ? $val['idsel'] : $val['mainmenu'];
 		$out[$idsel] = array(

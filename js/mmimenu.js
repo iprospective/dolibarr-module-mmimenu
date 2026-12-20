@@ -494,7 +494,7 @@
 		clearTimeout(left.openTimer);
 		clearTimeout(left.closeTimer);
 		left.suppress = true;
-		document.body.classList.remove('mmimenu-left-open');
+		document.body.classList.remove('mmimenu-left-open', 'mmimenu-left-peek');
 		left.openedBy = '';
 		if (left.handle) {
 			left.handle.setAttribute('aria-expanded', 'false');
@@ -537,7 +537,7 @@
 	}
 
 	function leftAbort() {
-		document.body.classList.remove('mmimenu-left-overlay', 'mmimenu-left-pinned');
+		document.body.classList.remove('mmimenu-left-overlay', 'mmimenu-left-pinned', 'mmimenu-left-open', 'mmimenu-left-peek');
 	}
 
 	function initLeft() {
@@ -578,8 +578,21 @@
 		tools.appendChild(close);
 		inner.insertBefore(tools, inner.firstChild);
 
+		var peeking = document.body.classList.contains('mmimenu-left-peek');
 		leftAbort();
 		document.body.classList.add(C.left.pin && C.left.pinned ? 'mmimenu-left-pinned' : 'mmimenu-left-overlay');
+		if (peeking && document.body.classList.contains('mmimenu-left-overlay')) {
+			// Aperçu à l'arrivée : déjà affiché (classes posées dans l'en-tête), replié après le délai si
+			// la souris n'est pas dessus ; sinon il se comporte comme ouvert au survol
+			document.body.classList.add('mmimenu-left-open', 'mmimenu-left-peek');
+			left.openedBy = 'hover';
+			left.closeTimer = setTimeout(function () {
+				document.body.classList.remove('mmimenu-left-peek');
+				if (!nav.matches(':hover')) {
+					leftClose();
+				}
+			}, C.left.peekDelay);
+		}
 		if (left.syncPin) {
 			left.syncPin();
 		}

@@ -43,6 +43,14 @@ check('arbre vide', mmimenu_build_tree(array(), 0) === array());
 $grey2 = mmimenu_build_tree(array(array('titre' => 'A', 'url' => '/a', 'level' => 0, 'enabled' => 2)), 0);
 check('enabled=2 (grisé natif) traité comme non permis', $grey2[0]['e'] === 0);
 
+// --- menu principal ajouté aux liens qui n'en portent pas
+check('mainmenu ajouté (leftmenu présent)', mmimenu_with_mainmenu('/product/list.php?leftmenu=product&type=0', 'products') === '/product/list.php?leftmenu=product&type=0&mainmenu=products');
+check('mainmenu ajouté (sans paramètre)', mmimenu_with_mainmenu('/societe/card.php', 'companies') === '/societe/card.php?mainmenu=companies');
+check('mainmenu existant gardé', mmimenu_with_mainmenu('/x.php?mainmenu=home&a=1', 'products') === '/x.php?mainmenu=home&a=1');
+check('ancre conservée après le paramètre', mmimenu_with_mainmenu('/x.php?a=1#b', 'tools') === '/x.php?a=1&mainmenu=tools#b');
+check('URL externe intacte', mmimenu_with_mainmenu('https://ex.fr/a', 'tools') === 'https://ex.fr/a');
+check('URL vide intacte', mmimenu_with_mainmenu('', 'tools') === '');
+
 // --- réglages effectifs
 $g = array();
 $e = mmimenu_effective_conf($arrayofparameters, $g, array());
