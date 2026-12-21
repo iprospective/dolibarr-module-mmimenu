@@ -1,5 +1,10 @@
 # Changelog MMI Menu
 
+## 0.2.1
+
+- Script et feuille de style versionnés dans l'URL, arbre des sous-menus invalidé à chaque mise à jour du
+  module : plus besoin de Ctrl+F5 ni d'un nouvel onglet après un déploiement.
+
 ## 0.2.0 (RM4262, retours de recette)
 
 - Pages en pleine largeur quand le menu de gauche est en surimpression (le conteneur natif se calait

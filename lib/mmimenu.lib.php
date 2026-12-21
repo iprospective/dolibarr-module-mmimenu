@@ -273,6 +273,7 @@ function mmimenu_tree_version($db, $user, $langs)
 		(int) $user->id, (int) $conf->entity, $langs->defaultlang, $menus, $modules,
 		md5(json_encode(isset($user->rights) ? $user->rights : null)),
 		getDolGlobalString('MAIN_MENU_HIDE_UNAUTHORIZED'), DOL_VERSION,
+		@filemtime(__FILE__),		// code du module mis à jour : arbre recalculé (liens corrigés…)
 	))), 0, 16);
 }
 

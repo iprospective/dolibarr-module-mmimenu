@@ -41,14 +41,15 @@ class modMMIMenu extends DolibarrModules
 		$this->descriptionlong = 'MMIMenuDescriptionLong';
 		$this->editor_name = 'iProspective';
 		$this->editor_url = 'https://www.iprospective.fr';
-		$this->version = '0.2.0';
+		$this->version = '0.2.1';
 		$this->const_name = 'MAIN_MODULE_'.strtoupper($this->name);
 		$this->picto = 'fa-bars';
 
 		$this->module_parts = array(
 			'triggers' => 0,
-			'css' => array('/mmimenu/css/mmimenu.css'),
-			'js' => array('/mmimenu/js/mmimenu.js'),
+			// Version dans l'URL : chaque mise à jour du module est servie sans Ctrl+F5 (réactivation au déploiement)
+			'css' => array('/mmimenu/css/mmimenu.css?v='.$this->version),
+			'js' => array('/mmimenu/js/mmimenu.js?v='.$this->version),
 			// printTopRightMenu (contexte « toprightmenu », toutes les pages à menu) : configuration effective
 			// de l'utilisateur, posée AVANT le menu de gauche pour qu'il ne s'affiche pas puis disparaisse
 			'hooks' => array('data' => array('toprightmenu'), 'entity' => '0'),
