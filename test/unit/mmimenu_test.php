@@ -104,5 +104,6 @@ $pref = file_get_contents($root.'/ajax/pref.php');
 check('ajax/pref.php : POST + jeton CSRF exigés', strpos($pref, "REQUEST_METHOD'] !== 'POST'") !== false && strpos($pref, "\$_SESSION['token']") !== false);
 $js = file_get_contents($root.'/js/mmimenu.js');
 check('script : cache sessionStorage versionné', strpos($js, 'o.version === C.version') !== false);
+check('script et style versionnés dans l\'URL', strpos($desc, 'mmimenu.js?v=\'.$this->version') !== false && strpos($desc, 'mmimenu.css?v=\'.$this->version') !== false);
 
 exit($fails ? 1 : 0);
