@@ -39,6 +39,8 @@ MMIMENU_LEFT_SHORTCUTTooltip = Examples: Alt+M, Ctrl+Shift+L.
 MMIMENU_LEFT_PIN = Allow pinning the menu
 MMIMENU_LEFT_PINTooltip = Pinned, the menu takes back its native place on the left; the choice is saved per user.
 
+MMIMENU_LEFT_STAY = Keep the menu displayed after clicking a link in the left menu
+MMIMENU_LEFT_STAYTooltip = The next page opens with the left menu displayed; it folds as soon as the mouse leaves it.
 MMIMENU_LEFT_PEEK = Preview when a page opens
 MMIMENU_LEFT_PEEKTooltip = The left menu stays displayed for a moment when each page opens, then folds unless the mouse is over it.
 MMIMENU_LEFT_PEEK_DELAY = Preview duration (ms)

@@ -90,6 +90,7 @@ class ActionsMMIMenu
 				'shortcut' => (string) $c['MMIMENU_LEFT_SHORTCUT'],
 				'pin' => (int) $c['MMIMENU_LEFT_PIN'],
 				'pinned' => (int) $c['MMIMENU_LEFT_PINNED'],
+				'stay' => (int) $c['MMIMENU_LEFT_STAY'],
 				'peek' => (int) $c['MMIMENU_LEFT_PEEK'],
 				'peekDelay' => (int) $c['MMIMENU_LEFT_PEEK_DELAY'],
 			),
@@ -105,11 +106,21 @@ class ActionsMMIMenu
 		if ($js['left']['mode'] === 'overlay') {
 			$pinned = $js['left']['pin'] && $js['left']['pinned'];
 			$cls = $pinned ? array('mmimenu-left-pinned') : array('mmimenu-left-overlay');
-			if (!$pinned && $js['left']['peek'] && $js['left']['peekDelay'] > 0) {
-				// Aperçu : affiché dès l'arrivée, replié par le script après le délai
-				array_push($cls, 'mmimenu-left-open', 'mmimenu-left-peek');
+			$early = 'if (window.innerWidth >= '.((int) $js['minWidth']).') { var mmc = '.json_encode($cls).';';
+			if (!$pinned) {
+				// Maintien : un lien du menu de gauche vient d'être cliqué (marque de sessionStorage, 15 s) ;
+				// sinon aperçu. Classes posées avant le menu : affiché d'emblée, sans glissement.
+				$early .= ' var mms = false;';
+				if ($js['left']['stay']) {
+					$early .= ' try { var mmt = +window.sessionStorage.getItem("mmimenu.stay"); window.sessionStorage.removeItem("mmimenu.stay");'
+						.' mms = mmt > 0 && Date.now() - mmt < 15000; } catch (e) {}';
+				}
+				$early .= ' if (mms) { mmc.push("mmimenu-left-open", "mmimenu-left-peek", "mmimenu-left-stay"); }';
+				if ($js['left']['peek'] && $js['left']['peekDelay'] > 0) {
+					$early .= ' else { mmc.push("mmimenu-left-open", "mmimenu-left-peek"); }';
+				}
 			}
-			$early = 'if (window.innerWidth >= '.((int) $js['minWidth']).') { document.body.classList.add('.implode(', ', array_map('json_encode', $cls)).'); }';
+			$early .= ' mmc.forEach(function (c) { document.body.classList.add(c); }); }';
 		}
 		$this->resprints = '<script>window.mmimenuConf = '.json_encode($js, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP).'; '.$early.'</script>';
 		return 0;

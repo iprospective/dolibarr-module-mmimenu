@@ -22,26 +22,36 @@ const ok = (l, c) => { res.push((c ? 'OK  ' : 'KO  ') + l); };
   ok('conf injectée', await page.evaluate(() => !!window.mmimenuConf));
   ok('menu de gauche en surimpression', await page.evaluate(() => document.body.classList.contains('mmimenu-left-overlay')));
   const navX = async () => page.evaluate(() => document.querySelector('.side-nav').getBoundingClientRect().right);
-  ok('aperçu : menu affiché à l\'arrivée', (await navX()) > 100);
-  await page.mouse.move(1200, 600);
-  await page.waitForTimeout(1500);
-  ok('aperçu : replié après le délai (1 s)', (await navX()) <= 1);
+  ok('aperçu désactivé par défaut : menu masqué à l\'arrivée', (await navX()) <= 1);
   // pleine largeur (RM4262 retour 1)
   for (const u of ['/societe/index.php?mainmenu=companies', '/societe/list.php?mainmenu=companies', '/comm/propal/list.php?mainmenu=commercial']) {
     await page.goto(base + u);
     const w = await page.evaluate(() => ({ vw: document.documentElement.clientWidth, c: Math.round(document.getElementById('id-container').getBoundingClientRect().width), sw: document.documentElement.scrollWidth }));
     ok('pleine largeur, sans débordement de page : ' + u + ' (' + w.c + '/' + w.vw + ', défilement ' + w.sw + ')', Math.abs(w.c - w.vw) <= 2 && w.sw <= w.vw + 2);
   }
-  // aperçu : la souris sur le menu le garde ouvert
+  // maintien (défaut) : un lien cliqué dans le menu de gauche → menu affiché sur la page suivante
   await page.goto(base + '/societe/index.php?mainmenu=companies&leftmenu=');
-  await page.mouse.move(60, 300);
-  await page.waitForTimeout(1600);
-  ok('aperçu : souris sur le menu, il reste affiché', (await navX()) > 100);
   await page.mouse.move(1200, 600);
-  await page.waitForTimeout(900);
-  ok('aperçu : la souris sort, il se replie', (await navX()) <= 1);
+  await page.click('.mmimenu-handle');
+  await page.waitForTimeout(300);
+  const leftLink = await page.$('#id-left a[href*="societe/list.php"]');
+  ok('menu de gauche : lien vers la liste des tiers', !!leftLink);
+  if (leftLink) {
+    await Promise.all([page.waitForNavigation(), leftLink.click()]);
+    ok('maintien : menu affiché à l\'arrivée (souris dessus)', (await navX()) > 100);
+    await page.waitForTimeout(1500);
+    ok('maintien : toujours affiché, souris immobile dessus', (await navX()) > 100);
+    const lb = await (await page.$('#id-left a[href]')).boundingBox();
+    await page.mouse.move(lb.x + 10, lb.y + 5, { steps: 3 });
+    await page.waitForTimeout(800);
+    ok('maintien : souris bougée dans le menu, il reste affiché', (await navX()) > 100);
+    await page.mouse.move(1200, 600, { steps: 3 });
+    await page.waitForTimeout(900);
+    ok('maintien : la souris sort, il se replie', (await navX()) <= 1);
+  }
   await page.goto(base + '/societe/index.php?mainmenu=companies&leftmenu=');
-  await page.waitForTimeout(1500);
+  await page.waitForTimeout(500);
+  ok('sans clic dans le menu : pas de maintien', (await navX()) <= 1);
   ok('poignée présente', await page.$('.mmimenu-handle') !== null);
   await page.waitForTimeout(800);
   // survol du menu du haut
@@ -116,8 +126,13 @@ const ok = (l, c) => { res.push((c ? 'OK  ' : 'KO  ') + l); };
   await page.goto(base + '/custom/mmimenu/user.php?id=' + info.uid);
   await page.screenshot({ path: out + '/4-prefs.png', fullPage: true });
   await page.selectOption('select[name=MMIMENU_TOP_MODE]', 'click');
+  await page.selectOption('select[name=MMIMENU_LEFT_PEEK]', '1');
   await Promise.all([page.waitForNavigation(), page.click('input.button-save')]);
+  await page.mouse.move(1200, 600);
   await page.goto(base + '/societe/index.php?mainmenu=companies&leftmenu=');
+  ok('aperçu activé par préférence : menu affiché à l\'arrivée', (await navX()) > 100);
+  await page.waitForTimeout(1500);
+  ok('aperçu : replié après le délai (1 s)', (await navX()) <= 1);
   ok('préférence appliquée : mode clic', await page.evaluate(() => window.mmimenuConf.top.mode === 'click'));
   await page.waitForTimeout(600);
   const li2 = await (await page.$('li#mainmenutd_commercial')).boundingBox();

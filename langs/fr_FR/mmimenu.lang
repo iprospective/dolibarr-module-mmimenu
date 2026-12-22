@@ -39,6 +39,8 @@ MMIMENU_LEFT_SHORTCUTTooltip = Exemples : Alt+M, Ctrl+Shift+L.
 MMIMENU_LEFT_PIN = Permettre d'épingler le menu
 MMIMENU_LEFT_PINTooltip = Épinglé, le menu reprend sa place native à gauche ; le choix est mémorisé pour chaque utilisateur.
 
+MMIMENU_LEFT_STAY = Garder le menu affiché après un lien cliqué dans le menu de gauche
+MMIMENU_LEFT_STAYTooltip = La page suivante s'ouvre menu de gauche affiché ; il se replie dès que la souris le quitte.
 MMIMENU_LEFT_PEEK = Aperçu à l'arrivée sur une page
 MMIMENU_LEFT_PEEKTooltip = Le menu de gauche reste affiché un moment à l'ouverture de chaque page, puis se replie si la souris n'est pas dessus.
 MMIMENU_LEFT_PEEK_DELAY = Durée de l'aperçu (ms)

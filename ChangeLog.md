@@ -1,5 +1,11 @@
 # Changelog MMI Menu
 
+## 0.3.0
+
+- Maintien du menu de gauche (option active par défaut) : après un lien cliqué dans le menu de gauche, la
+  page suivante s'ouvre menu affiché ; il se replie dès que la souris le quitte.
+- Aperçu à l'arrivée sur une page : désormais désactivé par défaut (option).
+
 ## 0.2.1
 
 - Script et feuille de style versionnés dans l'URL, arbre des sous-menus invalidé à chaque mise à jour du
