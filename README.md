@@ -45,7 +45,7 @@ Sous-menus multi-niveaux dans le menu du haut et menu de gauche escamotable, **s
 ```bash
 php8.3 test/unit/mmimenu_test.php                                   # sans base
 php8.3 test/integration/nav_setup.php <htdocs> /tmp/x.json &        # base de DEV : banc navigateur
-node test/integration/nav.js /tmp/x.json /tmp/captures && touch /tmp/x.json.done
+MMIMENU_BASE=https://dolibarr.example node test/integration/nav.js /tmp/x.json /tmp/captures && touch /tmp/x.json.done
 ```
 
 Licence GPL v3 (voir COPYING).

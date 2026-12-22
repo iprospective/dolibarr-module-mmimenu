@@ -1,15 +1,20 @@
 // Banc navigateur RM4262 (voir nav_setup.php). PLAYWRIGHT_CORE = chemin de playwright-core (défaut : outil browser-check du core PM),
-// MMIMENU_BASE = URL de l'instance de dev (défaut https://pisceen-erp.lxc, résolue sur 127.0.0.1).
+// MMIMENU_BASE = URL de l'instance de dev (obligatoire, ex. https://dolibarr.example), résolue sur 127.0.0.1.
 const { chromium } = require(process.env.PLAYWRIGHT_CORE || '/zfs/workspaces/.mmi-pm-core/tools/browser-check/node_modules/playwright-core');
 const fs = require('fs');
 const info = JSON.parse(fs.readFileSync(process.argv[2]));
-const base = process.env.MMIMENU_BASE || 'https://pisceen-erp.lxc';
+const base = process.env.MMIMENU_BASE || '';
+if (!base) {
+  console.log('MMIMENU_BASE obligatoire (URL de l\'instance de dev)');
+  process.exit(2);
+}
+const host = new URL(base).hostname;
 const out = process.argv[3];
 const res = [];
 const ok = (l, c) => { res.push((c ? 'OK  ' : 'KO  ') + l); };
 (async () => {
   const exe = fs.readdirSync(process.env.HOME + '/.cache/ms-playwright').filter(d => d.startsWith('chromium-'))[0];
-  const browser = await chromium.launch({ executablePath: process.env.HOME + '/.cache/ms-playwright/' + exe + '/chrome-linux64/chrome', args: ['--host-resolver-rules=MAP pisceen-erp.lxc 127.0.0.1'] });
+  const browser = await chromium.launch({ executablePath: process.env.HOME + '/.cache/ms-playwright/' + exe + '/chrome-linux64/chrome', args: ['--host-resolver-rules=MAP ' + host + ' 127.0.0.1'] });
   const ctx = await browser.newContext({ viewport: { width: 1500, height: 900 }, ignoreHTTPSErrors: true });
   const page = await ctx.newPage();
   const errors = [];
