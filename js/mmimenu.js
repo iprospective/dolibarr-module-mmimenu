@@ -494,7 +494,7 @@
 		clearTimeout(left.openTimer);
 		clearTimeout(left.closeTimer);
 		left.suppress = true;
-		document.body.classList.remove('mmimenu-left-open', 'mmimenu-left-peek');
+		document.body.classList.remove('mmimenu-left-open', 'mmimenu-left-peek', 'mmimenu-left-stay');
 		left.openedBy = '';
 		if (left.handle) {
 			left.handle.setAttribute('aria-expanded', 'false');
@@ -537,7 +537,7 @@
 	}
 
 	function leftAbort() {
-		document.body.classList.remove('mmimenu-left-overlay', 'mmimenu-left-pinned', 'mmimenu-left-open', 'mmimenu-left-peek');
+		document.body.classList.remove('mmimenu-left-overlay', 'mmimenu-left-pinned', 'mmimenu-left-open', 'mmimenu-left-peek', 'mmimenu-left-stay');
 	}
 
 	function initLeft() {
@@ -579,9 +579,23 @@
 		inner.insertBefore(tools, inner.firstChild);
 
 		var peeking = document.body.classList.contains('mmimenu-left-peek');
+		var staying = document.body.classList.contains('mmimenu-left-stay');
 		leftAbort();
 		document.body.classList.add(C.left.pin && C.left.pinned ? 'mmimenu-left-pinned' : 'mmimenu-left-overlay');
-		if (peeking && document.body.classList.contains('mmimenu-left-overlay')) {
+		if (staying && document.body.classList.contains('mmimenu-left-overlay')) {
+			// Maintien : on arrive d'un lien du menu de gauche, la souris y est sans doute encore. Il reste
+			// affiché ; au premier mouvement hors du menu, il se replie (délai de disparition).
+			document.body.classList.add('mmimenu-left-open', 'mmimenu-left-peek');
+			left.openedBy = 'hover';
+			var firstMove = function (ev) {
+				document.removeEventListener('mousemove', firstMove);
+				document.body.classList.remove('mmimenu-left-peek');
+				if (!nav.contains(ev.target)) {
+					leftHoverLeave();
+				}
+			};
+			document.addEventListener('mousemove', firstMove);
+		} else if (peeking && document.body.classList.contains('mmimenu-left-overlay')) {
 			// Aperçu à l'arrivée : déjà affiché (classes posées dans l'en-tête), replié après le délai si
 			// la souris n'est pas dessus ; sinon il se comporte comme ouvert au survol
 			document.body.classList.add('mmimenu-left-open', 'mmimenu-left-peek');
@@ -655,6 +669,18 @@
 			});
 		}
 
+		if (C.left.stay) {
+			nav.addEventListener('click', function (ev) {
+				var a = ev.target.closest && ev.target.closest('a[href]');
+				if (!a || ev.button !== 0 || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey
+					|| (a.getAttribute('target') && a.getAttribute('target') !== '_self') || a.getAttribute('href').charAt(0) === '#') {
+					return;
+				}
+				try {
+					window.sessionStorage.setItem('mmimenu.stay', String(Date.now()));
+				} catch (e) { /* sans stockage : pas de maintien */ }
+			});
+		}
 		nav.addEventListener('mouseenter', function () { clearTimeout(left.closeTimer); });
 		nav.addEventListener('mouseleave', leftHoverLeave);
 		document.addEventListener('mousedown', function (ev) {

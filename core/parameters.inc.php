@@ -29,8 +29,11 @@ $arrayofparameters = array(
 	'MMIMENU_LEFT_CLOSE_DELAY'=>array('type'=>'int', 'enabled'=>1, 'default'=>500, 'user'=>1),
 	'MMIMENU_LEFT_SHORTCUT'=>array('type'=>'string', 'enabled'=>1, 'default'=>'Alt+M', 'user'=>1),
 	'MMIMENU_LEFT_PIN'=>array('type'=>'yesno', 'enabled'=>1, 'default'=>1, 'user'=>1),
+	// Maintien : après un lien cliqué dans le menu de gauche, il reste affiché sur la page suivante tant
+	// que la souris est dessus (indépendant de l'aperçu)
+	'MMIMENU_LEFT_STAY'=>array('type'=>'yesno', 'enabled'=>1, 'default'=>1, 'user'=>1),
 	// Aperçu : à l'arrivée sur une page, le menu reste affiché ce délai puis se replie (sauf souris dessus)
-	'MMIMENU_LEFT_PEEK'=>array('type'=>'yesno', 'enabled'=>1, 'default'=>1, 'user'=>1),
+	'MMIMENU_LEFT_PEEK'=>array('type'=>'yesno', 'enabled'=>1, 'default'=>0, 'user'=>1),
 	'MMIMENU_LEFT_PEEK_DELAY'=>array('type'=>'int', 'enabled'=>1, 'default'=>1000, 'user'=>1),
 
 	// Général

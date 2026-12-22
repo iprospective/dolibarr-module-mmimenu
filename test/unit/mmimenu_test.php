@@ -56,6 +56,7 @@ $g = array();
 $e = mmimenu_effective_conf($arrayofparameters, $g, array());
 check('défauts : survol, 500 ms, surimpression', $e['MMIMENU_TOP_MODE'] === 'hover' && $e['MMIMENU_TOP_CLOSE_DELAY'] === 500 && $e['MMIMENU_LEFT_MODE'] === 'overlay');
 check('défaut des rappels', $e['MMIMENU_LEFT_RECALL'] === 'handle_click,handle_hover');
+check('défauts : maintien après un lien du menu de gauche actif, aperçu à l\'arrivée désactivé', $e['MMIMENU_LEFT_STAY'] === 1 && $e['MMIMENU_LEFT_PEEK'] === 0);
 $g = array('MMIMENU_TOP_MODE' => 'click', 'MMIMENU_TOP_CLOSE_DELAY' => '300');
 $e = mmimenu_effective_conf($arrayofparameters, $g, array('MMIMENU_TOP_MODE' => 'hover', 'MMIMENU_TOP_CLOSE_DELAY' => '0'));
 check('préférence utilisateur prioritaire', $e['MMIMENU_TOP_MODE'] === 'hover');
