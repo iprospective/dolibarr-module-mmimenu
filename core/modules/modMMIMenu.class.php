@@ -40,7 +40,7 @@ class modMMIMenu extends DolibarrModules
 		$this->description = 'MMIMenuDescription';
 		$this->descriptionlong = 'MMIMenuDescriptionLong';
 		$this->editor_name = 'iProspective';
-		$this->editor_url = 'https://www.iprospective.fr';
+		$this->editor_url = 'https://iprospective.fr';
 		$this->version = '0.3.0';
 		$this->const_name = 'MAIN_MODULE_'.strtoupper($this->name);
 		$this->picto = 'fa-bars';
